@@ -11,11 +11,6 @@ base-image: ghcr.io/ublue-os/bazzite-nvidia-open
 image-version: stable
 
 modules:
-  # Resolve cached modules against the installed OGC kernel, not rolling tags.
-  - type: script
-    scripts:
-      - install-akmods.sh
-
   - type: bling
     install:
       - 1password
@@ -24,7 +19,6 @@ modules:
     repos:
       cleanup: true
       copr:
-        - basilcrow/uwsm
         - scottames/ghostty
         - m-wilkowski/howdy
     install:
@@ -32,9 +26,16 @@ modules:
         - xdg-desktop-portal-wlr
         - howdy
         - howdy-selinux
-        # basilcrow/uwsm
-        - uwsm
         # scottames/ghostty
         - ghostty
+
+  - type: dnf
+    repos:
+      cleanup: true
+      copr:
+        - nett00n/hyprland
+    install:
+      packages:
+        - uwsm
 
   - type: signing
