@@ -26,12 +26,10 @@ modules:
       copr:
         - basilcrow/uwsm
         - scottames/ghostty
-      files:
-        - https://raw.githubusercontent.com/atty303/howdy-rpm/refs/heads/main/howdy.repo
+        - m-wilkowski/howdy
     install:
       packages:
         - xdg-desktop-portal-wlr
-        # howdy.repo
         - howdy
         - howdy-selinux
         # basilcrow/uwsm
